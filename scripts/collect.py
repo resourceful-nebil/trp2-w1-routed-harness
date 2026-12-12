@@ -1,7 +1,7 @@
 """Turn downloaded Harbor artifacts into runs/, traces/ and the figures for RESULTS.md.
 
 Usage:  python scripts/collect.py artifacts/
-  artifacts/run-<CONFIG>-<TASK>/<CONFIG>/<CONFIG>-<TASK>/<trial>/...   (gh run download layout)
+  artifacts/run3-<CONFIG>-<TASK>/<CONFIG>/<CONFIG>-<TASK>/<trial>/...   (gh run download layout)
 
 Every figure printed here is computed from files this script copies into runs/ and traces/.
 Prices are the ones in policy/policy.json (reference prices; we paid $0 on free tiers).
@@ -31,8 +31,8 @@ def ts(s):
 
 
 def find_trial(art: Path, config: str, task: str):
-    base = art / f"run-{config}-{task}"
-    for r in base.rglob("result.json"):
+    results = [x for b in sorted(art.glob(f"*-{config}-{task}")) for x in b.rglob("result.json")]
+    for r in results:
         d = json.loads(r.read_text())
         if "trial_name" in d:
             return r.parent, d
