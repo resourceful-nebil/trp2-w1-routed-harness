@@ -1,0 +1,45 @@
+{
+  "version": "1.0.0",
+  "comment": "Copperline routing policy. Read POLICY.md for the plain-language version. The engine only advises; every rule here wins over it.",
+  "models": {
+    "strong": {
+      "provider": "google",
+      "id": "gemini-2.5-flash",
+      "price_per_mtok": { "input": 0.30, "output": 2.50, "cache_read": 0.03, "cache_write": 0.30 },
+      "cache_ttl_seconds": 300
+    },
+    "cheap": {
+      "provider": "openrouter",
+      "id": "nvidia/nemotron-3.5-lightning:free",
+      "price_per_mtok": { "input": 0.05, "output": 0.16, "cache_read": 0.01, "cache_write": 0.05 },
+      "price_note": "Free tier: we paid $0. Prices are the paid listing of the same model on OpenRouter, used as a reference.",
+      "cache_ttl_seconds": 300
+    }
+  },
+  "start_tier": "strong",
+  "cost_ceiling_per_task_usd": 0.50,
+  "latency_target_ms_per_call": 30000,
+  "floors": [
+    { "path_prefix": "payments/", "min_tier": "strong" },
+    { "path_prefix": "auth/", "min_tier": "strong" }
+  ],
+  "step_up": {
+    "failed_commands_in_a_row": 2,
+    "failing_test_runs": 2,
+    "same_file_edits": 3,
+    "turns_without_progress": 6
+  },
+  "step_down": {
+    "quiet_turns": 4,
+    "only_when_cache_cold_or_prefix_below_tokens": 8000
+  },
+  "no_switch": {
+    "min_calls_between_switches": 3,
+    "never_on_tool_follow_up_if_warm": true,
+    "warm_switch_allowed_only_if_payback_calls_at_most": 3
+  },
+  "subtask": {
+    "default_tier": "cheap",
+    "max_spec_chars": 6000
+  }
+}
