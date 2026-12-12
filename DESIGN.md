@@ -1,4 +1,4 @@
-# Design: the Copperline router (Pi 1.8.0)
+# Design: the Copperline router (Pi 1.8.0, policy v1.1.0)
 
 ## Parts and the line between them
 
@@ -10,7 +10,7 @@ Pi agent loop ──► route() of virtual model router/auto  (plugin/index.ts)
                     │ 4. decision   = policy.decide(advice, …)         plugin/policy.ts  ◄─ policy/policy.json
                     │ 5. trace      = one JSONL record                 plugin/trace.ts
                     ▼
-               physical model (google/gemini-2.5-flash or openrouter/…nemotron…:free)
+               physical model (nvidia/moonshotai/kimi-k3.1-pro or nvidia/nvidia/nemotron-3.5-lightning-30b-a3b)
 ```
 
 **Engines (shared interface).** `Engine.advise(features, currentTier) → {tier, effort, confidence, why}`. There are two, and neither uses an LLM. Pick one with `ROUTER_ENGINE` without touching the policy:
@@ -40,13 +40,13 @@ Before every call it records `stay_usd` and `switch_usd` for the next call's inp
 - `switch = (cached + new) × cache_write(other model)`
 - `payback = (switch − stay) ÷ (prefix × (cache_read_cur − cache_read_other))`
 
-Gemini's implicit cache has no write premium, so `cache_write` = the input price. The brief's example (60k prefix, read 0.05, write 1.25, one fifth of the price) gives stay 3,000 and switch 15,000 token-equivalents. That is the same formula with different prices. After each response, `message_end` adds the provider's reported `input`, `cacheRead`, `cacheWrite` and `output`, so each estimate can be checked against what actually happened.
+Neither model's reference listing has a write premium, so `cache_write` = the input price. The brief's example (60k prefix, read 0.05, write 1.25, one fifth of the price) gives stay 3,000 and switch 15,000 token-equivalents. That is the same formula with different prices. After each response, `message_end` adds the provider's reported `input`, `cacheRead`, `cacheWrite` and `output`, so each estimate can be checked against what actually happened.
 
 ## What each switch loses
 
 1. **The warm prompt cache.** The new model pays full price for the whole prefix.
 2. **The previous model's thinking blocks.** Pi drops them for a different model.
-3. **Provider formatting.** We found that Gemini **rejects** a history whose tool calls came from another model: `400 Function call is missing a thought_signature`. The plugin adds Google's documented placeholder signature to those function-call parts only (`before_provider_request`, traced as `compat_patch`). This is the only place the plugin touches a request outside a sub-task. Without it, every cheap→strong step-up would end the task.
+3. **Provider formatting.** With the v1.0.0 pool, we found that Gemini **rejects** a history whose tool calls came from another model: `400 Function call is missing a thought_signature`. The plugin adds Google's documented placeholder signature to those function-call parts only (`before_provider_request`, traced as `compat_patch`). This is the only place the plugin touches a request outside a sub-task. Without it, every cheap→strong step-up would end the task. The patch only acts on Gemini-format requests (`contents[].parts[]`), so it is inactive with the v1.1.0 NVIDIA models, which use the OpenAI chat format.
 
 ## Compaction
 
@@ -54,10 +54,11 @@ Pi's compaction replaces the start of the history with a summary, which invalida
 
 ## Does a model change take effect at the next LLM call?
 
-Yes, by construction: a virtual model's `route()` is called before each request, and the request is sent to the model it returns. **How I tested it** (12 Dec 2026, Pi 1.8.0, local smoke test with `start_tier: cheap`):
-- Call 1 and call 2 went to Nemotron.
+Yes, by construction: a virtual model's `route()` is called before each request, and the request is sent to the model it returns. **How I tested it** (12 Dec 2026, Pi 1.8.0, local smoke test with the v1.0.0 pool and `start_tier: cheap`):
+- Call 1 and call 2 went to Nemotron (OpenRouter).
 - Two failed commands fired `step_up`.
 - Call 3 was dispatched to `google/gemini-2.5-flash`.
+- The held-out Best runs give the same check for every decision with the v1.1.0 models.
 
 Every decision record stores `to` (what the router chose) and `actual_usage.dispatched_model` (the model named on the assistant message Pi received). The field `model_change_took_effect` is true when they match. `scripts/collect.py` counts any mismatch in the Best runs.
 

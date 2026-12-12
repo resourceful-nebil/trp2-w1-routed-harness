@@ -1,10 +1,10 @@
 # Copperline router: a routed harness for Pi
 
-This is a Pi plugin that picks, call by call, whether the **strong** model (Gemini 2.5 Flash) or the **cheap** model (Nemotron 3.5 Lightning, free on OpenRouter) handles the next piece of work. Every switch is priced before it happens, every decision is logged, and one command switches routing off. It was evaluated on the 5 shared held-out SWE-rebench tasks as A (always strong), B (always cheap) and Best (this router).
+This is a Pi plugin that picks, call by call, whether the **strong** model (Kimi K3.1 Pro, by Moonshot AI) or the **cheap** model (Nemotron 3.5 Lightning, by NVIDIA) handles the next piece of work. Every switch is priced before it happens, every decision is logged, and one command switches routing off. It was evaluated on the 5 shared held-out SWE-rebench tasks as A (always strong), B (always cheap) and Best (this router).
 
 | File | What it is |
 |---|---|
-| [POLICY.md](POLICY.md) · [policy/policy.json](policy/policy.json) | The rules, in plain words and as the file the plugin runs (v1.0.0) |
+| [POLICY.md](POLICY.md) · [policy/policy.json](policy/policy.json) | The rules, in plain words and as the file the plugin runs (v1.1.0) |
 | [DESIGN.md](DESIGN.md) | Engines, levels of routing, switch-cost model, context integrity, compaction, testing |
 | [HELDOUT.md](HELDOUT.md) | The shared task ids, unchanged |
 | [runs/](runs/) · [traces/](traces/) | Harbor output for every run · one JSONL decision record per Best decision |
@@ -23,7 +23,7 @@ This is a Pi plugin that picks, call by call, whether the **strong** model (Gemi
 npm i -g @earendil-works/pi-coding-agent@1.8.0 && mkdir -p ~/.pi/agent/extensions && cp -r plugin ~/.pi/agent/extensions/copperline-router && cp policy/policy.json ~/.pi/agent/extensions/copperline-router/
 ```
 
-Then run `pi --model router/auto`. You need `GEMINI_API_KEY` and `OPENROUTER_API_KEY` in the environment. Run Pi in a container: plugins have full access to the machine.
+Then run `pi --model router/auto`. You need `NVIDIA_API_KEY` in the environment (free at build.nvidia.com). Run Pi in a container: plugins have full access to the machine.
 
 - `/route`: the latest decisions in plain words.
 - `/router off`: pin Pi to the strong model.

@@ -1,0 +1,18 @@
+# Checks which NVIDIA-hosted models answer right now (status code and time per model).
+name: probe
+on: workflow_dispatch
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    env:
+      NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+    steps:
+      - run: |
+          for m in moonshotai/kimi-k3.1-pro mistralai/mistral-large-4-1t-a52b z-ai/glm-5.3-flash minimaxai/minimax-m3.1-flash stepfun-ai/step-5-preview poolside/laguna-xs-2.1 nvidia/nemotron-3.5-lightning-30b-a3b; do
+            for i in 1 2; do
+              out=$(curl -s -o /tmp/r.json -w "%{http_code} %{time_total}" --max-time 60 https://integrate.api.nvidia.com/v1/chat/completions \
+                -H "Authorization: Bearer $NVIDIA_API_KEY" -H "Content-Type: application/json" \
+                -d "{\"model\":\"$m\",\"messages\":[{\"role\":\"user\",\"content\":\"Reply with OK\"}],\"max_tokens\":20}")
+              echo "$m try$i: $out $(head -c 160 /tmp/r.json)"
+            done
+          done
