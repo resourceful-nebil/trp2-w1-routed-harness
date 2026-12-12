@@ -2,6 +2,8 @@
 
 This is a Pi plugin that picks, call by call, whether the **strong** model (Mistral Large 4, by Mistral AI) or the **cheap** model (Nemotron 3.5 Lightning, by NVIDIA) handles the next piece of work. Every switch is priced before it happens, every decision is logged, and one command switches routing off. It was evaluated on the 5 shared held-out SWE-rebench tasks as A (always strong), B (always cheap) and Best (this router).
 
+**Result:** A 3/5, B 0/5, Best 2/5. Best cost 7.3% less than A in total but 39% more per resolved task, and switched only 4 times in 197 calls because of two rule-order flaws I found in the traces. See [RESULTS.md](RESULTS.md), [FAILURES.md](FAILURES.md) and [MEMO.md](MEMO.md). Predictions Brier score: 0.148 (`python scripts/brier.py`).
+
 | File | What it is |
 |---|---|
 | [POLICY.md](POLICY.md) · [policy/policy.json](policy/policy.json) | The rules, in plain words and as the file the plugin runs (v1.2.0) |

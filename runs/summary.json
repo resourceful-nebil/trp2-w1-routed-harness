@@ -1,0 +1,246 @@
+{
+  "per_task": [
+    {
+      "config": "A",
+      "task": "nesquena__hermes-webui-330_interface",
+      "passed": true,
+      "reward": 1.0,
+      "exception": null,
+      "llm_calls": 37,
+      "error_calls": 0,
+      "reference_usd": 0.174823,
+      "switches": 0,
+      "wall_s": 1228,
+      "models": [
+        "nvidia/mistralai/mistral-large-4-1t-a52b"
+      ]
+    },
+    {
+      "config": "A",
+      "task": "pyinfra-dev__pyinfra-1679_interface",
+      "passed": true,
+      "reward": 1.0,
+      "exception": null,
+      "llm_calls": 40,
+      "error_calls": 0,
+      "reference_usd": 0.17194,
+      "switches": 0,
+      "wall_s": 2505,
+      "models": [
+        "nvidia/mistralai/mistral-large-4-1t-a52b"
+      ]
+    },
+    {
+      "config": "A",
+      "task": "copier-org__copier-2646",
+      "passed": false,
+      "reward": 0.0,
+      "exception": "AgentTimeoutError",
+      "llm_calls": 20,
+      "error_calls": 0,
+      "reference_usd": 0.177578,
+      "switches": 0,
+      "wall_s": 3000,
+      "models": [
+        "nvidia/mistralai/mistral-large-4-1t-a52b"
+      ]
+    },
+    {
+      "config": "A",
+      "task": "olofk__fusesoc-776_interface",
+      "passed": true,
+      "reward": 1.0,
+      "exception": null,
+      "llm_calls": 38,
+      "error_calls": 0,
+      "reference_usd": 0.082993,
+      "switches": 0,
+      "wall_s": 812,
+      "models": [
+        "nvidia/mistralai/mistral-large-4-1t-a52b"
+      ]
+    },
+    {
+      "config": "A",
+      "task": "sigma67__ytmusicapi-909_interface",
+      "passed": false,
+      "reward": 0.0,
+      "exception": "AgentTimeoutError",
+      "llm_calls": 57,
+      "error_calls": 0,
+      "reference_usd": 0.359108,
+      "switches": 0,
+      "wall_s": 3000,
+      "models": [
+        "nvidia/mistralai/mistral-large-4-1t-a52b"
+      ]
+    },
+    {
+      "config": "B",
+      "task": "nesquena__hermes-webui-330_interface",
+      "passed": false,
+      "reward": 0.0,
+      "exception": null,
+      "llm_calls": 47,
+      "error_calls": 0,
+      "reference_usd": 0.029046,
+      "switches": 0,
+      "wall_s": 175,
+      "models": [
+        "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b"
+      ]
+    },
+    {
+      "config": "B",
+      "task": "pyinfra-dev__pyinfra-1679_interface",
+      "passed": false,
+      "reward": 0.0,
+      "exception": null,
+      "llm_calls": 48,
+      "error_calls": 2,
+      "reference_usd": 0.013417,
+      "switches": 0,
+      "wall_s": 144,
+      "models": [
+        "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b"
+      ]
+    },
+    {
+      "config": "B",
+      "task": "copier-org__copier-2646",
+      "passed": false,
+      "reward": 0.0,
+      "exception": null,
+      "llm_calls": 132,
+      "error_calls": 11,
+      "reference_usd": 0.073613,
+      "switches": 0,
+      "wall_s": 470,
+      "models": [
+        "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b"
+      ]
+    },
+    {
+      "config": "B",
+      "task": "olofk__fusesoc-776_interface",
+      "passed": false,
+      "reward": 0.0,
+      "exception": null,
+      "llm_calls": 77,
+      "error_calls": 7,
+      "reference_usd": 0.027953,
+      "switches": 0,
+      "wall_s": 191,
+      "models": [
+        "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b"
+      ]
+    },
+    {
+      "config": "B",
+      "task": "sigma67__ytmusicapi-909_interface",
+      "passed": false,
+      "reward": 0.0,
+      "exception": null,
+      "llm_calls": 52,
+      "error_calls": 0,
+      "reference_usd": 0.022985,
+      "switches": 0,
+      "wall_s": 171,
+      "models": [
+        "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b"
+      ]
+    },
+    {
+      "config": "Best",
+      "task": "nesquena__hermes-webui-330_interface",
+      "passed": false,
+      "reward": 0.0,
+      "exception": "AgentTimeoutError",
+      "llm_calls": 46,
+      "error_calls": 0,
+      "reference_usd": 0.31383,
+      "switches": 0,
+      "wall_s": 3000,
+      "models": [
+        "nvidia/mistralai/mistral-large-4-1t-a52b"
+      ]
+    },
+    {
+      "config": "Best",
+      "task": "pyinfra-dev__pyinfra-1679_interface",
+      "passed": false,
+      "reward": 0.0,
+      "exception": "AgentTimeoutError",
+      "llm_calls": 16,
+      "error_calls": 0,
+      "reference_usd": 0.084835,
+      "switches": 0,
+      "wall_s": 3000,
+      "models": [
+        "nvidia/mistralai/mistral-large-4-1t-a52b"
+      ]
+    },
+    {
+      "config": "Best",
+      "task": "copier-org__copier-2646",
+      "passed": true,
+      "reward": 1.0,
+      "exception": "AgentTimeoutError",
+      "llm_calls": 46,
+      "error_calls": 0,
+      "reference_usd": 0.181479,
+      "switches": 2,
+      "wall_s": 3000,
+      "models": [
+        "nvidia/mistralai/mistral-large-4-1t-a52b",
+        "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b"
+      ]
+    },
+    {
+      "config": "Best",
+      "task": "olofk__fusesoc-776_interface",
+      "passed": true,
+      "reward": 1.0,
+      "exception": null,
+      "llm_calls": 27,
+      "error_calls": 0,
+      "reference_usd": 0.059776,
+      "switches": 0,
+      "wall_s": 1482,
+      "models": [
+        "nvidia/mistralai/mistral-large-4-1t-a52b"
+      ]
+    },
+    {
+      "config": "Best",
+      "task": "sigma67__ytmusicapi-909_interface",
+      "passed": false,
+      "reward": 0.0,
+      "exception": "AgentTimeoutError",
+      "llm_calls": 62,
+      "error_calls": 0,
+      "reference_usd": 0.255775,
+      "switches": 2,
+      "wall_s": 3000,
+      "models": [
+        "nvidia/mistralai/mistral-large-4-1t-a52b",
+        "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b"
+      ]
+    }
+  ],
+  "routing_audit": {
+    "rules": {
+      "start": 5,
+      "stay": 171,
+      "step_down": 2,
+      "step_up": 2,
+      "no_switch:warm_cache": 17
+    },
+    "engine_overruled": 17,
+    "decisions": 197,
+    "actual_over_estimate_median": 1.307,
+    "actual_over_estimate_p90": 2.432,
+    "share_off_by_more_than_50pct": 0.394,
+    "n_compared": 193
+  }
+}

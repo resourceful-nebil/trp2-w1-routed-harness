@@ -145,7 +145,31 @@ def main(art: Path):
         wall = f"{statistics.median(a['wall']) / 60:.1f} min" if a["wall"] else "n/a"
         lines.append(f"| {config} | {n}/{len(IDS)} | {per(a['cached_usd'])} / {per(a['uncached_usd'])} / {per(a['output_usd'])} = {per(total)} (all tasks: {total:.4f}) | $0 | {hit:.1%} | {lat} | {wall} | {a['switches']} | {a['calls']} ({a['errors']}) |")
     table = "\n".join(lines)
-    (ROOT / "runs" / "summary.json").write_text(json.dumps({"per_task": per_task}, indent=2))
+    # Routing audit over the Best traces: which rule fired, how often the engine
+    # wanted a different tier than it got, and how the stay estimate compared
+    # with the priced actual call it predicted.
+    audit = {"rules": {}, "engine_overruled": 0, "decisions": 0, "est_vs_actual": []}
+    for f in sorted((ROOT / "traces").glob("*.jsonl")):
+        for l in f.read_text().splitlines():
+            r = json.loads(l) if l.strip() else {}
+            if r.get("type") != "decision" or r.get("level") != "call":
+                continue
+            audit["decisions"] += 1
+            audit["rules"][r.get("rule_fired")] = audit["rules"].get(r.get("rule_fired"), 0) + 1
+            eo = (r.get("engine_output") or {}).get("tier")
+            if eo and r.get("rule_fired") not in ("start",) and not r.get("switched") and eo != ("strong" if "mistral" in (r.get("to") or "") else "cheap"):
+                audit["engine_overruled"] += 1
+            est, act = r.get("estimate") or {}, r.get("actual_usage") or {}
+            if not r.get("switched") and est.get("stay_usd") and act.get("reference_usd"):
+                audit["est_vs_actual"].append(act["reference_usd"] / est["stay_usd"])
+    ratios = audit.pop("est_vs_actual")
+    if ratios:
+        audit["actual_over_estimate_median"] = round(statistics.median(ratios), 3)
+        audit["actual_over_estimate_p90"] = round(sorted(ratios)[int(0.9 * (len(ratios) - 1))], 3)
+        audit["share_off_by_more_than_50pct"] = round(sum(abs(x - 1) > 0.5 for x in ratios) / len(ratios), 3)
+        audit["n_compared"] = len(ratios)
+    (ROOT / "runs" / "summary.json").write_text(json.dumps({"per_task": per_task, "routing_audit": audit}, indent=2))
+    print(json.dumps(audit, indent=2))
     print(table)
     print()
     for t in per_task:

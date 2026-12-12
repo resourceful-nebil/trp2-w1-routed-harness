@@ -1,0 +1,24 @@
+{
+  "task_id": "olofk__fusesoc-776_interface",
+  "policy_version": "1.2.0",
+  "engine": "rules",
+  "routing_off": false,
+  "llm_calls": 27,
+  "switches": 0,
+  "model_mix": {
+    "nvidia/mistralai/mistral-large-4-1t-a52b": {
+      "calls": 27,
+      "input": 22712,
+      "cacheRead": 386944,
+      "cacheWrite": 0,
+      "output": 7996,
+      "usd": 0.059776079999999995
+    }
+  },
+  "cost_reference_usd": 0.059776,
+  "cost_paid_usd": 0,
+  "cache_hit_rate": 0.944558,
+  "median_latency_ms": 8957,
+  "estimated_cost_if_pinned_to_A_usd": 0.059776,
+  "estimate_note": "ESTIMATE: the same token counts priced at configuration A's model; a pinned run would have taken a different path."
+}
