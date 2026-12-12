@@ -22,10 +22,11 @@ export interface Policy {
 }
 
 export function loadPolicy(): Policy {
+	const here = typeof __dirname !== "undefined" ? __dirname : path.dirname(decodeURIComponent(new URL(import.meta.url).pathname).replace(/^\/([A-Za-z]:)/, "$1"));
 	const candidates = [
 		process.env.ROUTER_POLICY,
-		path.join(__dirname, "policy.json"),
-		path.join(__dirname, "..", "policy", "policy.json"),
+		path.join(here, "policy.json"),
+		path.join(here, "..", "policy", "policy.json"),
 	].filter(Boolean) as string[];
 	for (const p of candidates) if (fs.existsSync(p)) return JSON.parse(fs.readFileSync(p, "utf8"));
 	throw new Error(`router: policy.json not found in ${candidates.join(", ")}`);
