@@ -1,4 +1,4 @@
-# Copperline routing policy, version 1.1.0
+# Copperline routing policy, version 1.2.0
 
 This page is the plain-language version of `policy/policy.json`. The two must say the same thing; if they ever differ, the JSON file is what the plugin runs. The router has two parts: an **engine** that suggests a model, and this **policy**, which decides. The engine's answer is only advice. Every rule below can overrule it.
 
@@ -6,17 +6,17 @@ This page is the plain-language version of `policy/policy.json`. The two must sa
 
 | Tier | Model | Company | Price per million tokens (input / output / cached read) |
 |---|---|---|---|
-| strong | Kimi K3.1 Pro (`nvidia/moonshotai/kimi-k3.1-pro`) | Moonshot AI | $0.253 / $8.80 / $0.18 |
+| strong | Mistral Large 4 (`nvidia/mistralai/mistral-large-4-1t-a52b`) | Mistral AI | $0.70 / $2.10 / $0.07 |
 | cheap | Nemotron 3.5 Lightning (`nvidia/nvidia/nemotron-3.5-lightning-30b-a3b`) | NVIDIA | $0.05 / $0.16 / $0.01 |
 
-Both models are called through NVIDIA's free API (build.nvidia.com), so we paid $0. Costs are worked out at the prices OpenRouter lists for the same models (from Pi 1.8.0's model catalog), as a reference. The strong model costs about 5× more per input token and 55× more per output token. No other model may be used.
+Both models are called through NVIDIA's free API (build.nvidia.com), so we paid $0. Costs are worked out at the prices OpenRouter lists for the same models (from Pi 1.8.0's model catalog), as a reference. The strong model costs 14× more per input token and 13× more per output token. No other model may be used.
 
-**Change history.** v1.0.0 used Gemini 2.5 Flash (Google) as strong and the free Nemotron on OpenRouter as cheap. On held-out attempt 1, both free tiers ran out within minutes: Gemini allowed 15 requests and OpenRouter 50 a day. Every run in all three configurations died early, so v1.1.0 moved both tiers to NVIDIA's free API. No rule changed, only the models and their prices. Attempt 1 is kept in `runs/attempt1-v1.0.0-quota-limited/`.
+**Change history.** v1.0.0 used Gemini 2.5 Flash (Google) as strong and the free Nemotron on OpenRouter as cheap. On held-out attempt 1, both free tiers ran out within minutes: Gemini allowed 15 requests and OpenRouter 50 a day. Every run in all three configurations died early, so v1.1.0 moved both tiers to NVIDIA's free API, with Kimi K3.1 Pro as strong. On attempt 2, Kimi answered every call with 503 "overloaded" or 429, so I cancelled that attempt. A probe of NVIDIA's models (`.github/workflows/probe.yml`) showed Mistral Large 4 answering in 1–10 s, so v1.2.0 uses it. No rule changed in any version, only the models and their prices. Attempt 1 is kept in `runs/attempt1-v1.0.0-quota-limited/`.
 
 ## Limits
 
 - **Cost ceiling per task: $0.50** at the prices above. If a task has already cost more than this on the strong model, the router moves it to the cheap model (rule `cost_ceiling`). The only exception is when a minimum tier applies (below).
-- **Latency target: 30 seconds per model call.** Every call's time is recorded in the trace and the receipt. In version 1.1.0 the target is measured but does not trigger a switch (see KNOWN_GAPS.md).
+- **Latency target: 30 seconds per model call.** Every call's time is recorded in the trace and the receipt. In version 1.2.0 the target is measured but does not trigger a switch (see KNOWN_GAPS.md).
 
 ## Minimum tiers (floors), which nothing can lower
 

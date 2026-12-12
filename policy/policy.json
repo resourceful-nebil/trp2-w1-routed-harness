@@ -1,17 +1,17 @@
 {
-  "version": "1.1.0",
-  "comment": "Copperline routing policy. Read POLICY.md for the plain-language version. The engine only advises; every rule here wins over it. v1.1.0 (12 Dec 2026): models moved to NVIDIA's free API after the v1.0.0 pool hit free-tier quotas (Gemini 15 requests, OpenRouter 50/day) on held-out attempt 1.",
+  "version": "1.2.0",
+  "comment": "Copperline routing policy. Read POLICY.md for the plain-language version. The engine only advises; every rule here wins over it. History: v1.0.0 Gemini 2.5 Flash + OpenRouter Nemotron (free-tier quotas ran out, attempt 1); v1.1.0 Kimi K3.1 Pro on NVIDIA (503/429 overloaded, attempt 2 cancelled); v1.2.0 Mistral Large 4 on NVIDIA. Rules unchanged across versions.",
   "models": {
     "strong": {
       "provider": "nvidia",
-      "id": "moonshotai/kimi-k3.1-pro",
+      "id": "mistralai/mistral-large-4-1t-a52b",
       "price_per_mtok": {
-        "input": 0.253,
-        "output": 8.8,
-        "cache_read": 0.18,
-        "cache_write": 0.253
+        "input": 0.7,
+        "output": 2.1,
+        "cache_read": 0.07,
+        "cache_write": 0.7
       },
-      "price_note": "Free NVIDIA API: we paid $0. Reference prices: OpenRouter listing of the same model (Pi 1.8.0 catalog).",
+      "price_note": "Free NVIDIA API: we paid $0. Reference prices: OpenRouter listing of mistralai/mistral-large-4-0 (Pi 1.8.0 catalog).",
       "cache_ttl_seconds": 300
     },
     "cheap": {

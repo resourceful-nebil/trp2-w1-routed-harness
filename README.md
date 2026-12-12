@@ -1,10 +1,10 @@
 # Copperline router: a routed harness for Pi
 
-This is a Pi plugin that picks, call by call, whether the **strong** model (Kimi K3.1 Pro, by Moonshot AI) or the **cheap** model (Nemotron 3.5 Lightning, by NVIDIA) handles the next piece of work. Every switch is priced before it happens, every decision is logged, and one command switches routing off. It was evaluated on the 5 shared held-out SWE-rebench tasks as A (always strong), B (always cheap) and Best (this router).
+This is a Pi plugin that picks, call by call, whether the **strong** model (Mistral Large 4, by Mistral AI) or the **cheap** model (Nemotron 3.5 Lightning, by NVIDIA) handles the next piece of work. Every switch is priced before it happens, every decision is logged, and one command switches routing off. It was evaluated on the 5 shared held-out SWE-rebench tasks as A (always strong), B (always cheap) and Best (this router).
 
 | File | What it is |
 |---|---|
-| [POLICY.md](POLICY.md) · [policy/policy.json](policy/policy.json) | The rules, in plain words and as the file the plugin runs (v1.1.0) |
+| [POLICY.md](POLICY.md) · [policy/policy.json](policy/policy.json) | The rules, in plain words and as the file the plugin runs (v1.2.0) |
 | [DESIGN.md](DESIGN.md) | Engines, levels of routing, switch-cost model, context integrity, compaction, testing |
 | [HELDOUT.md](HELDOUT.md) | The shared task ids, unchanged |
 | [runs/](runs/) · [traces/](traces/) | Harbor output for every run · one JSONL decision record per Best decision |

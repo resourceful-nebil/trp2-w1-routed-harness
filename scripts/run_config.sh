@@ -12,7 +12,7 @@ set -a; . "$KEYS_FILE"; set +a
 export PYTHONIOENCODING=utf-8
 
 case "$CONFIG" in
-  A)    AGENT=(-a pi -m nvidia/moonshotai/kimi-k3.1-pro) ;;
+  A)    AGENT=(-a pi -m nvidia/mistralai/mistral-large-4-1t-a52b) ;;
   B)    AGENT=(-a pi -m nvidia/nvidia/nemotron-3.5-lightning-30b-a3b) ;;
   Best) export PYTHONPATH="$PWD/harbor"
         AGENT=(-a routed_pi:RoutedPi -m router/auto --skip-credential-checks

@@ -1,4 +1,4 @@
-# Design: the Copperline router (Pi 1.8.0, policy v1.1.0)
+# Design: the Copperline router (Pi 1.8.0, policy v1.2.0)
 
 ## Parts and the line between them
 
@@ -10,7 +10,7 @@ Pi agent loop ──► route() of virtual model router/auto  (plugin/index.ts)
                     │ 4. decision   = policy.decide(advice, …)         plugin/policy.ts  ◄─ policy/policy.json
                     │ 5. trace      = one JSONL record                 plugin/trace.ts
                     ▼
-               physical model (nvidia/moonshotai/kimi-k3.1-pro or nvidia/nvidia/nemotron-3.5-lightning-30b-a3b)
+               physical model (nvidia/mistralai/mistral-large-4-1t-a52b or nvidia/nvidia/nemotron-3.5-lightning-30b-a3b)
 ```
 
 **Engines (shared interface).** `Engine.advise(features, currentTier) → {tier, effort, confidence, why}`. There are two, and neither uses an LLM. Pick one with `ROUTER_ENGINE` without touching the policy:
@@ -46,7 +46,7 @@ Neither model's reference listing has a write premium, so `cache_write` = the in
 
 1. **The warm prompt cache.** The new model pays full price for the whole prefix.
 2. **The previous model's thinking blocks.** Pi drops them for a different model.
-3. **Provider formatting.** With the v1.0.0 pool, we found that Gemini **rejects** a history whose tool calls came from another model: `400 Function call is missing a thought_signature`. The plugin adds Google's documented placeholder signature to those function-call parts only (`before_provider_request`, traced as `compat_patch`). This is the only place the plugin touches a request outside a sub-task. Without it, every cheap→strong step-up would end the task. The patch only acts on Gemini-format requests (`contents[].parts[]`), so it is inactive with the v1.1.0 NVIDIA models, which use the OpenAI chat format.
+3. **Provider formatting.** With the v1.0.0 pool, we found that Gemini **rejects** a history whose tool calls came from another model: `400 Function call is missing a thought_signature`. The plugin adds Google's documented placeholder signature to those function-call parts only (`before_provider_request`, traced as `compat_patch`). This is the only place the plugin touches a request outside a sub-task. Without it, every cheap→strong step-up would end the task. The patch only acts on Gemini-format requests (`contents[].parts[]`), so it is inactive with the v1.2.0 NVIDIA models, which use the OpenAI chat format.
 
 ## Compaction
 
@@ -58,7 +58,7 @@ Yes, by construction: a virtual model's `route()` is called before each request,
 - Call 1 and call 2 went to Nemotron (OpenRouter).
 - Two failed commands fired `step_up`.
 - Call 3 was dispatched to `google/gemini-2.5-flash`.
-- The held-out Best runs give the same check for every decision with the v1.1.0 models.
+- The held-out Best runs give the same check for every decision with the v1.2.0 models.
 
 Every decision record stores `to` (what the router chose) and `actual_usage.dispatched_model` (the model named on the assistant message Pi received). The field `model_change_took_effect` is true when they match. `scripts/collect.py` counts any mismatch in the Best runs.
 

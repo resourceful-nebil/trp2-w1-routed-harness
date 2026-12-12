@@ -43,7 +43,7 @@ jobs:
         run: |
           set -x
           case "${{ matrix.config }}" in
-            A)    AGENT="-a pi -m nvidia/moonshotai/kimi-k3.1-pro" ;;
+            A)    AGENT="-a pi -m nvidia/mistralai/mistral-large-4-1t-a52b" ;;
             B)    AGENT="-a pi -m nvidia/nvidia/nemotron-3.5-lightning-30b-a3b" ;;
             Best) export PYTHONPATH="$PWD/harbor"
                   AGENT="-a routed_pi:RoutedPi -m router/auto --skip-credential-checks --ae ROUTER_TRACE_DIR=/logs/agent/router --ae ROUTER_ENGINE=rules --ae ROUTER_TASK_ID=${{ matrix.task }}" ;;
@@ -77,6 +77,6 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: run2-${{ matrix.config }}-${{ matrix.task }}
+          name: run3-${{ matrix.config }}-${{ matrix.task }}
           path: jobs/
           include-hidden-files: true
