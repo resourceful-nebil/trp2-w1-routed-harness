@@ -1,0 +1,80 @@
+# Runs A, B and Best through Harbor on every held-out id, one runner per (config, task).
+# Keys come from repository secrets GEMINI_API_KEY and OPENROUTER_API_KEY.
+# The uploaded artifact has every API key value replaced by *** before upload.
+name: heldout
+on:
+  workflow_dispatch:
+    inputs:
+      configs:
+        description: "JSON list of configs"
+        default: '["A","B","Best"]'
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        config: ${{ fromJSON(github.event.inputs.configs) }}
+        task:
+          - nesquena__hermes-webui-330_interface
+          - pyinfra-dev__pyinfra-1679_interface
+          - copier-org__copier-2646
+          - olofk__fusesoc-776_interface
+          - sigma67__ytmusicapi-909_interface
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+      PYTHONIOENCODING: utf-8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/lib/android /opt/hostedtoolcache/CodeQL /usr/local/share/boost
+          df -h /
+      - name: Install Harbor 0.28.0
+        run: |
+          curl -LsSf https://astral.sh/uv/install.sh | sh
+          echo "$HOME/.local/bin" >> $GITHUB_PATH
+          $HOME/.local/bin/uv tool install harbor==0.28.0
+      - name: Run ${{ matrix.config }} on ${{ matrix.task }}
+        run: |
+          set -x
+          case "${{ matrix.config }}" in
+            A)    AGENT="-a pi -m google/gemini-2.5-flash" ;;
+            B)    AGENT="-a pi -m openrouter/nvidia/nemotron-3.5-lightning:free" ;;
+            Best) export PYTHONPATH="$PWD/harbor"
+                  AGENT="-a routed_pi:RoutedPi -m router/auto --skip-credential-checks --ae ROUTER_TRACE_DIR=/logs/agent/router --ae ROUTER_ENGINE=rules --ae ROUTER_TASK_ID=${{ matrix.task }}" ;;
+          esac
+          harbor run -t "swe-rebench/${{ matrix.task }}" -o "jobs/${{ matrix.config }}" \
+            --job-name "${{ matrix.config }}-${{ matrix.task }}" --ak version=1.8.0 \
+            --ae "GEMINI_API_KEY=$GEMINI_API_KEY" --ae "OPENROUTER_API_KEY=$OPENROUTER_API_KEY" \
+            $AGENT 2>&1 | tee "harbor-${{ matrix.config }}-${{ matrix.task }}.log" | tail -c 20000
+        continue-on-error: true
+      - name: Scrub keys
+        if: always()
+        run: |
+          mkdir -p jobs
+          mv harbor-*.log jobs/ 2>/dev/null || true
+          python3 - <<'EOF'
+          import os, pathlib
+          keys = [v for v in (os.environ.get("GEMINI_API_KEY"), os.environ.get("OPENROUTER_API_KEY")) if v]
+          for p in pathlib.Path("jobs").rglob("*"):
+              if p.is_file():
+                  try:
+                      b = p.read_bytes()
+                  except Exception:
+                      continue
+                  n = b
+                  for k in keys:
+                      n = n.replace(k.encode(), b"***")
+                  if n != b:
+                      p.write_bytes(n)
+          EOF
+          ! grep -rqF "$GEMINI_API_KEY" jobs && echo scrubbed
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: run-${{ matrix.config }}-${{ matrix.task }}
+          path: jobs/
+          include-hidden-files: true
