@@ -1,0 +1,24 @@
+{
+  "task_id": "nesquena__hermes-webui-330_interface",
+  "policy_version": "1.0.0",
+  "engine": "rules",
+  "routing_off": false,
+  "llm_calls": 6,
+  "switches": 0,
+  "model_mix": {
+    "google/gemini-2.5-flash": {
+      "calls": 6,
+      "input": 33361,
+      "cacheRead": 6134,
+      "cacheWrite": 0,
+      "output": 1084,
+      "usd": 0.012902320000000002
+    }
+  },
+  "cost_reference_usd": 0.012902,
+  "cost_paid_usd": 0,
+  "cache_hit_rate": 0.155311,
+  "median_latency_ms": 820,
+  "estimated_cost_if_pinned_to_A_usd": 0.012902,
+  "estimate_note": "ESTIMATE: the same token counts priced at configuration A's model; a pinned run would have taken a different path."
+}

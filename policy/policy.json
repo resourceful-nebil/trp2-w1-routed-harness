@@ -1,27 +1,44 @@
 {
-  "version": "1.0.0",
-  "comment": "Copperline routing policy. Read POLICY.md for the plain-language version. The engine only advises; every rule here wins over it.",
+  "version": "1.1.0",
+  "comment": "Copperline routing policy. Read POLICY.md for the plain-language version. The engine only advises; every rule here wins over it. v1.1.0 (12 Dec 2026): models moved to NVIDIA's free API after the v1.0.0 pool hit free-tier quotas (Gemini 15 requests, OpenRouter 50/day) on held-out attempt 1.",
   "models": {
     "strong": {
-      "provider": "google",
-      "id": "gemini-2.5-flash",
-      "price_per_mtok": { "input": 0.30, "output": 2.50, "cache_read": 0.03, "cache_write": 0.30 },
+      "provider": "nvidia",
+      "id": "moonshotai/kimi-k3.1-pro",
+      "price_per_mtok": {
+        "input": 0.253,
+        "output": 8.8,
+        "cache_read": 0.18,
+        "cache_write": 0.253
+      },
+      "price_note": "Free NVIDIA API: we paid $0. Reference prices: OpenRouter listing of the same model (Pi 1.8.0 catalog).",
       "cache_ttl_seconds": 300
     },
     "cheap": {
-      "provider": "openrouter",
-      "id": "nvidia/nemotron-3.5-lightning:free",
-      "price_per_mtok": { "input": 0.05, "output": 0.16, "cache_read": 0.01, "cache_write": 0.05 },
-      "price_note": "Free tier: we paid $0. Prices are the paid listing of the same model on OpenRouter, used as a reference.",
+      "provider": "nvidia",
+      "id": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "price_per_mtok": {
+        "input": 0.05,
+        "output": 0.16,
+        "cache_read": 0.01,
+        "cache_write": 0.05
+      },
+      "price_note": "Free NVIDIA API: we paid $0. Reference prices: OpenRouter listing of nvidia/nemotron-3.5-lightning (Pi 1.8.0 catalog).",
       "cache_ttl_seconds": 300
     }
   },
   "start_tier": "strong",
-  "cost_ceiling_per_task_usd": 0.50,
+  "cost_ceiling_per_task_usd": 0.5,
   "latency_target_ms_per_call": 30000,
   "floors": [
-    { "path_prefix": "payments/", "min_tier": "strong" },
-    { "path_prefix": "auth/", "min_tier": "strong" }
+    {
+      "path_prefix": "payments/",
+      "min_tier": "strong"
+    },
+    {
+      "path_prefix": "auth/",
+      "min_tier": "strong"
+    }
   ],
   "step_up": {
     "failed_commands_in_a_row": 2,

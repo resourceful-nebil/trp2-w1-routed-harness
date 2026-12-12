@@ -3,7 +3,7 @@
 # all tasks in parallel. Usage, from the repo root (Git Bash or WSL):
 #   bash scripts/run_config.sh A|B|Best
 # Keys come from an env file outside the repo (KEYS_FILE, default ~/.trp2.env):
-#   GEMINI_API_KEY=...   OPENROUTER_API_KEY=...
+#   NVIDIA_API_KEY=...
 set -uo pipefail
 CONFIG="${1:?A|B|Best}"
 PI_VERSION="1.8.0"
@@ -12,8 +12,8 @@ set -a; . "$KEYS_FILE"; set +a
 export PYTHONIOENCODING=utf-8
 
 case "$CONFIG" in
-  A)    AGENT=(-a pi -m google/gemini-2.5-flash) ;;
-  B)    AGENT=(-a pi -m openrouter/nvidia/nemotron-3.5-lightning:free) ;;
+  A)    AGENT=(-a pi -m nvidia/moonshotai/kimi-k3.1-pro) ;;
+  B)    AGENT=(-a pi -m nvidia/nvidia/nemotron-3.5-lightning-30b-a3b) ;;
   Best) export PYTHONPATH="$PWD/harbor"
         AGENT=(-a routed_pi:RoutedPi -m router/auto --skip-credential-checks
                --ae "ROUTER_TRACE_DIR=/logs/agent/router" --ae "ROUTER_ENGINE=${ROUTER_ENGINE:-rules}") ;;
@@ -24,7 +24,7 @@ mkdir -p "jobs/$CONFIG" logs
 IDS="${ONLY_IDS:-$(grep -oE '^- [a-zA-Z0-9_.-]+' HELDOUT.md | sed 's/^- //')}"
 for id in $IDS; do
   harbor run -t "swe-rebench/$id" -o "jobs/$CONFIG" --job-name "$CONFIG-$id" --ak "version=$PI_VERSION" \
-    --ae "GEMINI_API_KEY=$GEMINI_API_KEY" --ae "OPENROUTER_API_KEY=$OPENROUTER_API_KEY" \
+    --ae "NVIDIA_API_KEY=$NVIDIA_API_KEY" \
     "${AGENT[@]}" > "logs/$CONFIG-$id.log" 2>&1 &
 done
 wait

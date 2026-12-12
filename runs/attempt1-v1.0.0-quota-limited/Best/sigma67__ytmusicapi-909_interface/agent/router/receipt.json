@@ -1,0 +1,24 @@
+{
+  "task_id": "sigma67__ytmusicapi-909_interface",
+  "policy_version": "1.0.0",
+  "engine": "rules",
+  "routing_off": false,
+  "llm_calls": 3,
+  "switches": 0,
+  "model_mix": {
+    "google/gemini-2.5-flash": {
+      "calls": 3,
+      "input": 4280,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "output": 266,
+      "usd": 0.0019490000000000002
+    }
+  },
+  "cost_reference_usd": 0.001949,
+  "cost_paid_usd": 0,
+  "cache_hit_rate": 0,
+  "median_latency_ms": 443,
+  "estimated_cost_if_pinned_to_A_usd": 0.001949,
+  "estimate_note": "ESTIMATE: the same token counts priced at configuration A's model; a pinned run would have taken a different path."
+}

@@ -1,0 +1,161 @@
+{
+  "schema_version": "ATIF-v1.7",
+  "session_id": "01a26b2c-f3c0-758f-b66f-c50fbf528fa4",
+  "agent": {
+    "name": "pi",
+    "version": "1.8.0",
+    "model_name": "google/gemini-2.5-flash"
+  },
+  "steps": [
+    {
+      "step_id": 1,
+      "timestamp": "2026-12-12T16:53:57.922Z",
+      "source": "user",
+      "message": "/tmp/copier._vcs.clone... directories er not being deleted after failed update\n### Describe the problem\n\n/tmp/copier._vcs.clone... directories er not being deleted after failed update.\nWe run batch updates of almost 200 subprojects in CI piplines. If it fails a number of times the disk runs full.\nTo do the cleanup outside of copier requires locks because of parallel processes and unknown directory names.\n\n\n### Template\n\nAny template\n\n### To Reproduce\n\nrun `copier update` in a subproject, kill it before it finishes.\n\n\n\n### Logs\n\n```console\n\n```\n\n### Expected behavior\n\ntmp directories are always deleted (optionally left for investigation if an option is provided).\n\n### Screenshots/screencasts/logs\n\n_No response_\n\n### Operating system\n\nLinux\n\n### Operating system distribution and version\n\nFedora, CentOS, RHEL\n\n### Copier version\n\n9.14.3\n\n### Python version\n\n3.12.x,  3.13.11\n\n### Installation method\n\npip+pypi\n\n### Additional context\n\nuv installed also fails",
+      "extra": {
+        "pi_event_id": "bb5dc8eb",
+        "pi_parent_id": "9affe4a6"
+      }
+    },
+    {
+      "step_id": 2,
+      "timestamp": "2026-12-12T16:53:58.519Z",
+      "source": "agent",
+      "model_name": "google/gemini-2.5-flash",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_4313061306960590248",
+          "function_name": "bash",
+          "arguments": {
+            "command": "git status"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_4313061306960590248",
+            "content": "Not currently on any branch.\nnothing to commit, working tree clean",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 1510,
+        "completion_tokens": 33,
+        "cached_tokens": 0,
+        "cost_usd": 0.0005355,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 18,
+          "pi_total_tokens": 1543
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "537423f7",
+        "pi_parent_id": "bb5dc8eb",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "Jnwda9yVDMzP_uMPxbWYiQw",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 3,
+      "timestamp": "2026-12-12T16:53:59.218Z",
+      "source": "agent",
+      "model_name": "google/gemini-2.5-flash",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_5337938900598851623",
+          "function_name": "bash",
+          "arguments": {
+            "command": "find . -maxdepth 3 -not -path '*/.*'"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_5337938900598851623",
+            "content": ".\n./devbox.lock\n./mkdocs.yml\n./mkdocs_hooks.py\n./devbox.json\n./LICENSE\n./pyproject.toml\n./devtasks.py\n./copier\n./copier/tools.py\n./copier/__init__.py\n./copier/_user_data.py\n./copier/settings.py\n./copier/_types.py\n./copier/_tools.py\n./copier/_vcs.py\n./copier/subproject.py\n./copier/__main__.py\n./copier/template.py\n./copier/cli.py\n./copier/_cli.py\n./copier/types.py\n./copier/user_data.py\n./copier/_main.py\n./copier/jinja_ext.py\n./copier/vcs.py\n./copier/_settings.py\n./copier/errors.py\n./copier/_subproject.py\n./copier/_jinja_ext.py\n./copier/_template.py\n./copier/main.py\n./copier/py.typed\n./copier/_deprecation.py\n./renovate.json\n./tests\n./tests/demo_cleanup\n./tests/demo_cleanup/test.txt\n./tests/demo_cleanup/copier.yml\n./tests/test_cli.py\n./tests/test_dirty_local.py\n./tests/__init__.py\n./tests/test_normal_jinja2.py\n./tests/demo_transclude\n./tests/demo_transclude/demo\n./tests/demo_transclude/include_me.yml\n./tests/demo_data\n./tests/demo_data/copier.yml\n./tests/test_config.py\n./tests/reference_files\n./tests/reference_files/pyproject.toml\n./tests/test_context.py\n./tests/test_answersfile.py\n./tests/test_check_update.py\n./tests/test_dynamic_file_structures.py\n./tests/demo_extensions_additional\n./tests/demo_extensions_additional/copier.yml\n./tests/demo_extensions_additional/super_file.md.jinja\n./tests/test_tmpdir.py\n./tests/test_output.py\n./tests/test_copy.py\n./tests/demo_updatediff_repo.bundle\n./tests/demo_extensions_default\n./tests/demo_extensions_default/super_file.md.jinja\n./tests/test_cleanup.py\n./tests/demo_exclude_negate\n./tests/demo_exclude_negate/copy_me.txt\n./tests/demo_exclude_negate/do_not_copy_me.txt\n./tests/demo_exclude_negate/copier.yml\n./tests/demo_config_empty\n./tests/demo_config_empty/copier.yml\n./tests/test_minimum_version.py\n./tests/test_empty_suffix.py\n./tests/test_unsafe.py\n./tests/test_migrations.py\n./tests/test_answersfile_templating.py\n./tests/test_prompt.py\n./tests/test_jinja2_undefined.py\n./tests/test_conditional_file_name.py\n./tests/demo_invalid\n./tests/demo_invalid/copier.yml\n./tests/test_settings_deprecated.py\n./tests/test_templated_prompt.py\n./tests/demo_transclude_nested_include\n./tests/demo_transclude_nested_include/demo\n./tests/test_subdirectory.py\n./tests/demo\n./tests/demo/[% if not py3 %]py2_folder[% endif %]\n./tests/demo/[[ myvar ]].txt\n./tests/demo/[% if py3 %]py3_folder[% endif %]\n./tests/demo/README.txt\n./tests/demo/doc\n./tests/demo/config.py.tmpl\n./tests/demo/README.txt.tmpl\n./tests/demo/symlink.txt\n./tests/demo/aaaa.txt\n./tests/demo/[[ myvar ]]\n./tests/demo/copier.yaml\n./tests/demo/pyproject.toml.tmpl\n./tests/demo/[% if py3 %]py3_only.py[% endif %]\n./tests/demo/[% if not py3 %]py2_only.py[% endif %]\n./tests/test_interrupts.py\n./tests/helpers.py\n./tests/conftest.py\n./tests/test_settings.py\n./tests/test_recopy.py\n./tests/test_complex_questions.py\n./tests/test_tasks.py\n./tests/test_imports.py\n./tests/test_updatediff.py\n./tests/demo_skip_dst\n./tests/demo_skip_dst/b.noeof.txt\n./tests/demo_skip_dst/meh\n./tests/demo_skip_dst/a.noeof.txt\n./tests/demo_multi_config\n./tests/demo_multi_config/copier.yml\n./tests/demo_multi_config/copier.yaml\n./tests/test_jinja2_extensions.py\n./tests/demo_merge_options_from_answerfiles\n./tests/demo_merge_options_from_answerfiles/include1.yml\n./tests/demo_merge_options_from_answerfiles/include2.yml\n./tests/demo_merge_options_from_answerfiles/copier.yml\n./tests/test_tools.py\n./tests/demo_exclude\n./tests/demo_exclude/bad\n./tests/demo_exclude/copier.yml\n./tests/test_exclude.py\n./tests/test_symlinks.py\n./tests/test_demo_update_tasks.py\n./tests/test_vcs.py\n./tests/demo_legacy_migrations\n./tests/demo_legacy_migrations/delete-in-tasks.txt\n./tests/demo_legacy_migrations/migrations.py\n./tests/demo_legacy_migrations/[[ _copier_conf.answers_file ]].tmpl\n./tests/demo_legacy_migrations/copier.yaml\n./tests/demo_legacy_migrations/delete-in-migration-v2.txt\n./tests/demo_legacy_migrations/tasks.py\n./tests/demo_transclude_invalid\n./tests/demo_transclude_invalid/demo\n./tests/demo_transclude_invalid/include_me.yml\n./tests/demo_skip_src\n./tests/demo_skip_src/b.noeof.txt\n./tests/demo_skip_src/copier.yml\n./tests/demo_skip_src/meh\n./tests/demo_skip_src/a.noeof.txt\n./tests/test_legacy_migration.py\n./tests/demo_transclude_invalid_multi\n./tests/demo_transclude_invalid_multi/demo\n./tests/demo_transclude_invalid_multi/include_me.yml\n./tests/demo_transclude_invalid_multi/include_me_too.yml\n./README.md\n./docs\n./docs/updating.md\n./docs/reference\n./docs/reference/api.md\n./docs/contributing.md\n./docs/comparisons.md\n./docs/creating.md\n./docs/generating.md\n./docs/configuring.md\n./docs/index.md\n./docs/css\n./docs/css/mkdocstrings.css\n./docs/changelog.md\n./docs/faq.md\n./docs/settings.md\n./img\n./img/copier-logotype.png\n./img/badge\n./img/badge/badge-black.json\n./img/badge/badge-grayscale-inverted-border.json\n./img/badge/badge-grayscale-inverted-border-orange.json\n./img/badge/badge-grayscale-inverted-border-teal.json\n./img/badge/black-badge.json\n./img/badge/badge-grayscale-inverted-border-purple.json\n./img/badge/badge-grayscale-border.json\n./img/badge/badge-grayscale-inverted-border-red.json\n./img/logo.svg\n./img/copier-output.png\n./img/copier-logotype.svg\n./CHANGELOG.md\n./CONTRIBUTING.md\n./uv.lock",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 1569,
+        "completion_tokens": 41,
+        "cached_tokens": 0,
+        "cost_usd": 0.0005732000000000001,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 13,
+          "pi_total_tokens": 1610
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "5f10a232",
+        "pi_parent_id": "edbc1f8b",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "Jnwda4XeLbvljMcPtOjCuQk",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 4,
+      "timestamp": "2026-12-12T16:53:59.310Z",
+      "source": "agent",
+      "model_name": "google/gemini-2.5-flash",
+      "message": "",
+      "metrics": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "cached_tokens": 0,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "pi_total_tokens": 0
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "b429dcba",
+        "pi_parent_id": "e1d7ff27",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": null,
+        "response_model": null,
+        "stop_reason": "error",
+        "raw_stop_reason": null
+      }
+    }
+  ],
+  "final_metrics": {
+    "total_prompt_tokens": 3079,
+    "total_completion_tokens": 74,
+    "total_cached_tokens": 0,
+    "total_cost_usd": 0.0011087,
+    "total_steps": 4,
+    "extra": {
+      "cache_write_tokens": 0,
+      "reasoning_tokens": 31,
+      "pi_total_tokens": 3153
+    }
+  }
+}

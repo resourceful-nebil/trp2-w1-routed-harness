@@ -1,0 +1,146 @@
+{
+    "schema_version": 1,
+    "id": "6b7c89b3-a106-4eb2-be36-b20efa151f87",
+    "task_name": "swe-rebench/nesquena__hermes-webui-330_interface",
+    "trial_name": "nesquena__hermes-webui-330_inter__aFCguzY",
+    "trial_uri": "file:///home/runner/work/trp2-w1-routed-harness/trp2-w1-routed-harness/jobs/Best/Best-nesquena__hermes-webui-330_interface/nesquena__hermes-webui-330_inter__aFCguzY",
+    "task_id": {
+        "org": "swe-rebench",
+        "name": "nesquena__hermes-webui-330_interface",
+        "ref": "latest"
+    },
+    "source": null,
+    "task_checksum": "dcfc40e1088b04ac60781a040226322d983ce08a1877172c9a1f602b512998c5",
+    "config": {
+        "schema_version": 1,
+        "task": {
+            "path": null,
+            "git_url": null,
+            "git_commit_id": null,
+            "name": "swe-rebench/nesquena__hermes-webui-330_interface",
+            "ref": "latest",
+            "overwrite": false,
+            "download_dir": null,
+            "source": null
+        },
+        "trial_name": "nesquena__hermes-webui-330_inter__aFCguzY",
+        "trials_dir": "jobs/Best/Best-nesquena__hermes-webui-330_interface",
+        "install_only": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": null,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "routed_pi:RoutedPi",
+            "import_path": null,
+            "model_name": "router/auto",
+            "base_url": null,
+            "model_api_key_name": null,
+            "model_api_format": null,
+            "skip_model_parsing": false,
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {
+                "version": "1.8.0"
+            },
+            "env": {
+                "GEMINI_API_KEY": "${GEMINI_API_KEY}",
+                "OPENROUTER_API_KEY": "${OPENROUTER_API_KEY}",
+                "ROUTER_TRACE_DIR": "/logs/agent/router",
+                "ROUTER_ENGINE": "rules",
+                "ROUTER_TASK_ID": "nesquena__hermes-webui-330_interface"
+            },
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "docker",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "stream": false,
+            "record": false,
+            "cpu_enforcement_policy": "auto",
+            "memory_enforcement_policy": "auto",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {},
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "override_error_policy": {},
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "1b52b08c-a56f-4184-9f95-0ee2af51627f",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "pi",
+        "version": "1.8.0",
+        "model_info": {
+            "name": "router/auto",
+            "provider": null
+        }
+    },
+    "agent_result": {
+        "n_input_tokens": 39495,
+        "n_cache_tokens": 6134,
+        "n_output_tokens": 1084,
+        "cost_usd": 0.01290232,
+        "model_usage": {
+            "router/auto": {
+                "n_input_tokens": 39495,
+                "n_cache_tokens": 6134,
+                "n_output_tokens": 1084,
+                "cost_usd": 0.01290232
+            }
+        },
+        "rollout_details": null,
+        "metadata": null
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 0.0
+        }
+    },
+    "verifier_environment_mode": "shared",
+    "exception_info": null,
+    "started_at": "2026-12-12T16:52:30.707067Z",
+    "finished_at": "2026-12-12T16:53:53.590490Z",
+    "environment_setup": {
+        "started_at": "2026-12-12T16:52:30.731391Z",
+        "finished_at": "2026-12-12T16:53:09.290258Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-12-12T16:53:09.290335Z",
+        "finished_at": "2026-12-12T16:53:30.109747Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-12-12T16:53:30.110037Z",
+        "finished_at": "2026-12-12T16:53:37.593655Z"
+    },
+    "verifier": {
+        "started_at": "2026-12-12T16:53:37.882908Z",
+        "finished_at": "2026-12-12T16:53:39.608543Z"
+    },
+    "step_results": null,
+    "reward_valid": true
+}

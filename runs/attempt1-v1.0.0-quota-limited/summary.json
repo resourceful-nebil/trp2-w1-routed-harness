@@ -1,0 +1,230 @@
+{
+  "per_task": [
+    {
+      "config": "A",
+      "task": "nesquena__hermes-webui-330_interface",
+      "passed": false,
+      "reward": 0.0,
+      "exception": null,
+      "llm_calls": 3,
+      "error_calls": 1,
+      "reference_usd": 0.00202,
+      "switches": 0,
+      "wall_s": 9,
+      "models": [
+        "google/gemini-2.5-flash"
+      ]
+    },
+    {
+      "config": "A",
+      "task": "pyinfra-dev__pyinfra-1679_interface",
+      "passed": false,
+      "reward": 0.0,
+      "exception": null,
+      "llm_calls": 10,
+      "error_calls": 1,
+      "reference_usd": 0.016757,
+      "switches": 0,
+      "wall_s": 10,
+      "models": [
+        "google/gemini-2.5-flash"
+      ]
+    },
+    {
+      "config": "A",
+      "task": "copier-org__copier-2646",
+      "passed": false,
+      "reward": 0.0,
+      "exception": null,
+      "llm_calls": 3,
+      "error_calls": 1,
+      "reference_usd": 0.001109,
+      "switches": 0,
+      "wall_s": 2,
+      "models": [
+        "google/gemini-2.5-flash"
+      ]
+    },
+    {
+      "config": "A",
+      "task": "olofk__fusesoc-776_interface",
+      "passed": false,
+      "reward": 0.0,
+      "exception": null,
+      "llm_calls": 14,
+      "error_calls": 1,
+      "reference_usd": 0.030986,
+      "switches": 0,
+      "wall_s": 45,
+      "models": [
+        "google/gemini-2.5-flash"
+      ]
+    },
+    {
+      "config": "A",
+      "task": "sigma67__ytmusicapi-909_interface",
+      "passed": false,
+      "reward": 0.0,
+      "exception": null,
+      "llm_calls": 1,
+      "error_calls": 1,
+      "reference_usd": 0.0,
+      "switches": 0,
+      "wall_s": 1,
+      "models": [
+        "google/gemini-2.5-flash"
+      ]
+    },
+    {
+      "config": "B",
+      "task": "nesquena__hermes-webui-330_interface",
+      "passed": false,
+      "reward": 0.0,
+      "exception": null,
+      "llm_calls": 19,
+      "error_calls": 4,
+      "reference_usd": 0.004599,
+      "switches": 0,
+      "wall_s": 53,
+      "models": [
+        "openrouter/nvidia/nemotron-3.5-lightning:free"
+      ]
+    },
+    {
+      "config": "B",
+      "task": "pyinfra-dev__pyinfra-1679_interface",
+      "passed": false,
+      "reward": 0.0,
+      "exception": null,
+      "llm_calls": 17,
+      "error_calls": 4,
+      "reference_usd": 0.002396,
+      "switches": 0,
+      "wall_s": 55,
+      "models": [
+        "openrouter/nvidia/nemotron-3.5-lightning:free"
+      ]
+    },
+    {
+      "config": "B",
+      "task": "copier-org__copier-2646",
+      "passed": false,
+      "reward": 0.0,
+      "exception": null,
+      "llm_calls": 15,
+      "error_calls": 4,
+      "reference_usd": 0.002347,
+      "switches": 0,
+      "wall_s": 32,
+      "models": [
+        "openrouter/nvidia/nemotron-3.5-lightning:free"
+      ]
+    },
+    {
+      "config": "B",
+      "task": "olofk__fusesoc-776_interface",
+      "passed": false,
+      "reward": 0.0,
+      "exception": null,
+      "llm_calls": 15,
+      "error_calls": 4,
+      "reference_usd": 0.003046,
+      "switches": 0,
+      "wall_s": 69,
+      "models": [
+        "openrouter/nvidia/nemotron-3.5-lightning:free"
+      ]
+    },
+    {
+      "config": "B",
+      "task": "sigma67__ytmusicapi-909_interface",
+      "passed": false,
+      "reward": 0.0,
+      "exception": null,
+      "llm_calls": 26,
+      "error_calls": 4,
+      "reference_usd": 0.005178,
+      "switches": 0,
+      "wall_s": 49,
+      "models": [
+        "openrouter/nvidia/nemotron-3.5-lightning:free"
+      ]
+    },
+    {
+      "config": "Best",
+      "task": "nesquena__hermes-webui-330_interface",
+      "passed": false,
+      "reward": 0.0,
+      "exception": null,
+      "llm_calls": 6,
+      "error_calls": 1,
+      "reference_usd": 0.012902,
+      "switches": 0,
+      "wall_s": 7,
+      "models": [
+        "google/gemini-2.5-flash"
+      ]
+    },
+    {
+      "config": "Best",
+      "task": "pyinfra-dev__pyinfra-1679_interface",
+      "passed": false,
+      "reward": 0.0,
+      "exception": null,
+      "llm_calls": 3,
+      "error_calls": 1,
+      "reference_usd": 0.00224,
+      "switches": 0,
+      "wall_s": 3,
+      "models": [
+        "google/gemini-2.5-flash"
+      ]
+    },
+    {
+      "config": "Best",
+      "task": "copier-org__copier-2646",
+      "passed": false,
+      "reward": 0.0,
+      "exception": null,
+      "llm_calls": 10,
+      "error_calls": 1,
+      "reference_usd": 0.008287,
+      "switches": 2,
+      "wall_s": 9,
+      "models": [
+        "google/gemini-2.5-flash",
+        "openrouter/nvidia/nemotron-3.5-lightning:free"
+      ]
+    },
+    {
+      "config": "Best",
+      "task": "olofk__fusesoc-776_interface",
+      "passed": false,
+      "reward": 0.0,
+      "exception": null,
+      "llm_calls": 1,
+      "error_calls": 1,
+      "reference_usd": 0.0,
+      "switches": 0,
+      "wall_s": 2,
+      "models": [
+        "google/gemini-2.5-flash"
+      ]
+    },
+    {
+      "config": "Best",
+      "task": "sigma67__ytmusicapi-909_interface",
+      "passed": false,
+      "reward": 0.0,
+      "exception": null,
+      "llm_calls": 3,
+      "error_calls": 1,
+      "reference_usd": 0.001949,
+      "switches": 0,
+      "wall_s": 3,
+      "models": [
+        "google/gemini-2.5-flash"
+      ]
+    }
+  ]
+}

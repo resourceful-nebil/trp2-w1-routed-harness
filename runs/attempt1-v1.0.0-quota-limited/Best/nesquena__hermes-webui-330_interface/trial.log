@@ -1,0 +1,19 @@
+Skipping image OS validation for hb__55fa1bb14bebe3a91cdcd46eae4152bd: docker inspect returned 1
+Running command: set -euo pipefail; curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.2/install.sh | env -u NODE_VERSION bash && export NVM_DIR="$HOME/.nvm" && \. "$NVM_DIR/nvm.sh" || true && command -v nvm &>/dev/null || { echo 'Error: NVM failed to load' >&2; exit 1; } && nvm install 22 && nvm alias default 22 && npm -v && npm install -g --ignore-scripts @earendil-works/pi-coding-agent@1.8.0 && pi --version
+Command outputs captured
+Running command: mkdir -p ~/.pi/agent/extensions && rm -rf ~/.pi/agent/extensions/copperline-router && cp -r /tmp/copperline-router ~/.pi/agent/extensions/copperline-router && ls -R ~/.pi/agent/extensions/copperline-router && mkdir -p /logs/agent/router && echo plugin-installed > /logs/agent/router/loaded.txt
+Command outputs captured
+Running command: pi_instruction_4afd1d7352d2404b9c1d207af14307ae="$PI_INSTRUCTION_4AFD1D7352D2404B9C1D207AF14307AE"; unset PI_INSTRUCTION_4AFD1D7352D2404B9C1D207AF14307AE; . ~/.nvm/nvm.sh; mkdir -p /logs/agent/pi/sessions && { status=$(exec 3>&1; { printf "%s" "$pi_instruction_4afd1d7352d2404b9c1d207af14307ae" | pi --print --mode json --session-dir /logs/agent/pi/sessions --model router/auto 3>&- 2>&1; echo "$?" >&3; } | node -e 'const fs = require("node:fs");
+const lines = require("node:readline").createInterface({
+    input: process.stdin, crlfDelay: Infinity,
+});
+lines.on("line", line => {
+    let type;
+    try { type = JSON.parse(line)?.type; } catch { /* plain-text diagnostic */ }
+    if (type !== "message_update" && type !== "tool_execution_update") {
+        fs.writeFileSync(1, line + "\n");
+    }
+});' 3>&- > /logs/agent/pi.txt) || status=$?; if [ "$status" != 0 ]; then tail -c 8192 /logs/agent/pi.txt >&2; exit "${status:-1}"; fi; }
+Command outputs captured
+Wrote Pi trajectory to jobs/Best/Best-nesquena__hermes-webui-330_interface/nesquena__hermes-webui-330_inter__aFCguzY/agent/trajectory.json
+Collecting main service artifacts

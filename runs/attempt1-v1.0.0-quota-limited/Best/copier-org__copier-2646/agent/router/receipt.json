@@ -1,0 +1,32 @@
+{
+  "task_id": "copier-org__copier-2646",
+  "policy_version": "1.0.0",
+  "engine": "rules",
+  "routing_off": false,
+  "llm_calls": 10,
+  "switches": 2,
+  "model_mix": {
+    "google/gemini-2.5-flash": {
+      "calls": 8,
+      "input": 20865,
+      "cacheRead": 18213,
+      "cacheWrite": 0,
+      "output": 399,
+      "usd": 0.0078033899999999995
+    },
+    "openrouter/nvidia/nemotron-3.5-lightning:free": {
+      "calls": 2,
+      "input": 7837,
+      "cacheRead": 6336,
+      "cacheWrite": 0,
+      "output": 178,
+      "usd": 0.00048368999999999994
+    }
+  },
+  "cost_reference_usd": 0.008287,
+  "cost_paid_usd": 0,
+  "cache_hit_rate": 0.461005,
+  "median_latency_ms": 648,
+  "estimated_cost_if_pinned_to_A_usd": 0.01079,
+  "estimate_note": "ESTIMATE: the same token counts priced at configuration A's model; a pinned run would have taken a different path."
+}

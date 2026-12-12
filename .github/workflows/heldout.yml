@@ -14,6 +14,7 @@ jobs:
     timeout-minutes: 120
     strategy:
       fail-fast: false
+      max-parallel: 5
       matrix:
         config: ${{ fromJSON(github.event.inputs.configs) }}
         task:
@@ -25,6 +26,7 @@ jobs:
     env:
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+      NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
       PYTHONIOENCODING: utf-8
     steps:
       - uses: actions/checkout@v4
@@ -41,14 +43,14 @@ jobs:
         run: |
           set -x
           case "${{ matrix.config }}" in
-            A)    AGENT="-a pi -m google/gemini-2.5-flash" ;;
-            B)    AGENT="-a pi -m openrouter/nvidia/nemotron-3.5-lightning:free" ;;
+            A)    AGENT="-a pi -m nvidia/moonshotai/kimi-k3.1-pro" ;;
+            B)    AGENT="-a pi -m nvidia/nvidia/nemotron-3.5-lightning-30b-a3b" ;;
             Best) export PYTHONPATH="$PWD/harbor"
                   AGENT="-a routed_pi:RoutedPi -m router/auto --skip-credential-checks --ae ROUTER_TRACE_DIR=/logs/agent/router --ae ROUTER_ENGINE=rules --ae ROUTER_TASK_ID=${{ matrix.task }}" ;;
           esac
           harbor run -t "swe-rebench/${{ matrix.task }}" -o "jobs/${{ matrix.config }}" \
             --job-name "${{ matrix.config }}-${{ matrix.task }}" --ak version=1.8.0 \
-            --ae "GEMINI_API_KEY=$GEMINI_API_KEY" --ae "OPENROUTER_API_KEY=$OPENROUTER_API_KEY" \
+            --ae "NVIDIA_API_KEY=$NVIDIA_API_KEY" \
             $AGENT 2>&1 | tee "harbor-${{ matrix.config }}-${{ matrix.task }}.log" | tail -c 20000
         continue-on-error: true
       - name: Scrub keys
@@ -58,7 +60,7 @@ jobs:
           mv harbor-*.log jobs/ 2>/dev/null || true
           python3 - <<'EOF'
           import os, pathlib
-          keys = [v for v in (os.environ.get("GEMINI_API_KEY"), os.environ.get("OPENROUTER_API_KEY")) if v]
+          keys = [v for v in (os.environ.get("GEMINI_API_KEY"), os.environ.get("OPENROUTER_API_KEY"), os.environ.get("NVIDIA_API_KEY")) if v]
           for p in pathlib.Path("jobs").rglob("*"):
               if p.is_file():
                   try:
@@ -71,10 +73,10 @@ jobs:
                   if n != b:
                       p.write_bytes(n)
           EOF
-          ! grep -rqF "$GEMINI_API_KEY" jobs && echo scrubbed
+          ! grep -rqF "$NVIDIA_API_KEY" jobs && echo scrubbed
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: run-${{ matrix.config }}-${{ matrix.task }}
+          name: run2-${{ matrix.config }}-${{ matrix.task }}
           path: jobs/
           include-hidden-files: true
